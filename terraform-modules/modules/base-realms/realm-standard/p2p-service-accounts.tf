@@ -4,9 +4,11 @@ resource "keycloak_openid_client" "p2p_gateway_client" {
   realm_id = module.realm.id
 
   client_id   = "p2p-rg-pzgw"
+  enabled     = true
   name        = "P2P Kong Gateway for Token Exchange"
   description = "Service account used by Kong to exchange requesting client token with target client's token for resource access"
 
+  access_type                     = "CONFIDENTIAL"
   service_accounts_enabled        = true
   client_authenticator_type       = "client-jwt"
   standard_token_exchange_enabled = true
@@ -41,9 +43,11 @@ resource "keycloak_openid_client" "p2p_css_client" {
   realm_id = module.realm.id
 
   client_id   = "p2p-css-tkn-exch-svc-acct"
+  enabled     = true
   name        = "P2P CSS Authentication Client"
   description = "Service account used by P2P to authenticate to CSS"
 
+  access_type               = "CONFIDENTIAL"
   service_accounts_enabled  = true
   client_authenticator_type = "client-secret"
   extra_config = {
