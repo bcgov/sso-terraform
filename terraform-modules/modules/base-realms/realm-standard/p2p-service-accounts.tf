@@ -19,6 +19,8 @@ resource "keycloak_openid_client" "p2p_gateway_client" {
 }
 
 resource "keycloak_generic_protocol_mapper" "p2p_gateway_client_aud_mapper" {
+  count = var.p2p_pzgw_jwks_url ? 1 : 0
+
   realm_id        = module.realm.id
   client_id       = keycloak_openid_client.p2p_gateway_client.id
   name            = "p2p_aud"
@@ -55,6 +57,8 @@ resource "keycloak_openid_client" "p2p_css_client" {
 }
 
 resource "keycloak_generic_protocol_mapper" "p2p_css_client_aud_mapper" {
+  count = var.p2p_css_jwks_url ? 1 : 0
+
   realm_id        = module.realm.id
   client_id       = keycloak_openid_client.p2p_css_client.id
   name            = "p2p_aud"
