@@ -141,3 +141,13 @@ variable "bcsc_environment" {
   type    = string
   default = "sit"
 }
+
+variable "p2p_pzgw_jwks_url" {
+  type    = string
+  default = ""
+}
+
+variable "p2p_css_jwks_url" {
+  type    = string
+  default = ""
+}

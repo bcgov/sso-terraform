@@ -57,7 +57,6 @@ jobs:
         echo "TF_VAR_github_org=bcgov-sso" >> $GITHUB_ENV
         echo "TF_VAR_bcsc_environment=sit" >> $GITHUB_ENV
 
-
         INPUT_ENV="${{ inputs.environment }}"
 
         if [ "$INPUT_ENV" = "dev" ]; then
@@ -65,10 +64,12 @@ jobs:
           echo "TF_VAR_otp_provider_url=https://dev.sandbox.otp.loginproxy.gov.bc.ca" >> $GITHUB_ENV
           echo "TF_VAR_otp_provider_id=oidc-client-home" >> $GITHUB_ENV
           echo "TF_VAR_otp_forward_parameters=client_home_url" >> $GITHUB_ENV
+          echo "TF_VAR_p2p_pzgw_jwks_url=https://pzgw-api-gov-bc-ca.dev.api.gov.bc.ca/keysets/sdx.edge.pzgw.apsdev/.well-known/jwks.json" >> $GITHUB_ENV
 
         elif [ "$INPUT_ENV" = "test" ]; then
           echo "TF_VAR_saml_entity_id_url=https://test.sandbox.loginproxy.gov.bc.ca/auth/realms/"  >> $GITHUB_ENV
           echo "TF_VAR_otp_provider_url=https://test.sandbox.otp.loginproxy.gov.bc.ca" >> $GITHUB_ENV
+          echo "TF_VAR_p2p_pzgw_jwks_url=https://pzgw-api-gov-bc-ca.dev.api.gov.bc.ca/keysets/sdx.edge.pzgw.play/.well-known/jwks.json" >> $GITHUB_ENV
 
         elif [ "$INPUT_ENV" = "prod" ]; then
           echo "TF_VAR_prod_digital_credential_url=https://vc-authn-oidc-test.apps.silver.devops.gov.bc.ca" >> $GITHUB_ENV
@@ -78,6 +79,7 @@ jobs:
           echo "TF_VAR_saml_bceidbasicbusiness_override=_bceidbasicbusiness1/" >> $GITHUB_ENV
           echo "TF_VAR_saml_bceidbasic_override=_bceidbasic1/" >> $GITHUB_ENV
           echo "TF_VAR_otp_provider_url=https://sandbox.otp.loginproxy.gov.bc.ca" >> $GITHUB_ENV
+          echo "TF_VAR_p2p_pzgw_jwks_url=https://pzgw-api-gov-bc-ca.dev.api.gov.bc.ca/keysets/sdx.edge.pzgw.play/.well-known/jwks.json" >> $GITHUB_ENV
 
         fi
         # PROJECT_SUFFIX left null for production config
@@ -89,14 +91,20 @@ jobs:
         echo "KEYCLOAK_V2_TEST_URL=https://test.loginproxy.gov.bc.ca" >> $GITHUB_ENV
         echo "KEYCLOAK_V2_PROD_URL=https://loginproxy.gov.bc.ca" >> $GITHUB_ENV
 
+
         echo "TF_S3_BUCKET=b46814-prod-keycloak" >> $GITHUB_ENV
         INPUT_ENV="${{ inputs.environment }}"
         if [ "$INPUT_ENV" = "dev" ]; then
           echo "SITEMINDER_PROJECT=TEST" >> $GITHUB_ENV
+          echo "TF_VAR_p2p_pzgw_jwks_url=https://pzgw.test.api.gov.bc.ca/keysets/sdx.edge.pzgw.bct/.well-known/jwks.json" >> $GITHUB_ENV
+          echo "TF_VAR_p2p_css_jwks_url=https://sdx-api-gov-bc-ca.dev.api.gov.bc.ca/services/provisioner/jwks/certs" >> $GITHUB_ENV
         elif [ "$INPUT_ENV" = "test" ]; then
           echo "SITEMINDER_PROJECT=TEST" >> $GITHUB_ENV
+          echo "TF_VAR_p2p_pzgw_jwks_url=https://pzgw.test.api.gov.bc.ca/keysets/sdx.edge.pzgw.bct/.well-known/jwks.json" >> $GITHUB_ENV
         elif [ "$INPUT_ENV" = "prod" ]; then
           echo "SITEMINDER_PROJECT=PROD" >> $GITHUB_ENV
+          echo "TF_VAR_p2p_pzgw_jwks_url=https://pzgw.api.gov.bc.ca/keysets/sdx.edge.pzgw.bc/.well-known/jwks.json"
+          echo "TF_VAR_p2p_css_jwks_url=https://sdx.api.gov.bc.ca/services/provisioner/jwks/certs" >> $GITHUB_ENV
         fi
 
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   #v2

@@ -59,6 +59,9 @@ module "standard" {
   add_backwards_compatible_mappers = true
 
   bcsc_environment = var.bcsc_environment
+
+  p2p_pzgw_jwks_url = var.p2p_pzgw_jwks_url
+  p2p_css_jwks_url  = var.p2p_css_jwks_url
 }
 
 module "idir" {
