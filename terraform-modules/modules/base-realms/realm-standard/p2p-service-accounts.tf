@@ -38,8 +38,6 @@ resource "keycloak_generic_protocol_mapper" "p2p_gateway_client_aud_mapper" {
 resource "keycloak_openid_client" "p2p_css_client" {
   count = var.p2p_css_jwks_url ? 1 : 0
 
-  source = "../../oidc-client"
-
   realm_id = module.realm.id
 
   client_id   = "p2p-css-tkn-exch-svc-acct"
