@@ -1,5 +1,5 @@
 resource "keycloak_openid_client" "p2p_gateway_client" {
-  count = var.p2p_pzgw_jwks_url ? 1 : 0
+  count = var.p2p_pzgw_jwks_url != null && var.p2p_pzgw_jwks_url != "" ? 1 : 0
 
   realm_id = module.realm.id
 
@@ -19,15 +19,15 @@ resource "keycloak_openid_client" "p2p_gateway_client" {
 }
 
 resource "keycloak_generic_protocol_mapper" "p2p_gateway_client_aud_mapper" {
-  count = var.p2p_pzgw_jwks_url ? 1 : 0
+  count = var.p2p_pzgw_jwks_url != null && var.p2p_pzgw_jwks_url != "" ? 1 : 0
 
   realm_id        = module.realm.id
-  client_id       = keycloak_openid_client.p2p_gateway_client.id
+  client_id       = keycloak_openid_client.p2p_gateway_client[count.index].id
   name            = "p2p_aud"
   protocol        = "openid-connect"
   protocol_mapper = "oidc-audience-mapper"
   config = {
-    "included.client.audience" : keycloak_openid_client.p2p_gateway_client.client_id,
+    "included.client.audience" : keycloak_openid_client.p2p_gateway_client[count.index].client_id,
     "id.token.claim" : "false",
     "lightweight.claim" : "false",
     "access.token.claim" : "true",
@@ -38,7 +38,7 @@ resource "keycloak_generic_protocol_mapper" "p2p_gateway_client_aud_mapper" {
 
 
 resource "keycloak_openid_client" "p2p_css_client" {
-  count = var.p2p_css_jwks_url ? 1 : 0
+  count = var.p2p_css_jwks_url != null && var.p2p_css_jwks_url != "" ? 1 : 0
 
   realm_id = module.realm.id
 
@@ -57,15 +57,15 @@ resource "keycloak_openid_client" "p2p_css_client" {
 }
 
 resource "keycloak_generic_protocol_mapper" "p2p_css_client_aud_mapper" {
-  count = var.p2p_css_jwks_url ? 1 : 0
+  count = var.p2p_css_jwks_url != null && var.p2p_css_jwks_url != "" ? 1 : 0
 
   realm_id        = module.realm.id
-  client_id       = keycloak_openid_client.p2p_css_client.id
+  client_id       = keycloak_openid_client.p2p_css_client[count.index].id
   name            = "p2p_aud"
   protocol        = "openid-connect"
   protocol_mapper = "oidc-audience-mapper"
   config = {
-    "included.client.audience" : keycloak_openid_client.p2p_css_client.client_id,
+    "included.client.audience" : keycloak_openid_client.p2p_css_client[count.index].client_id,
     "id.token.claim" : "false",
     "lightweight.claim" : "false",
     "access.token.claim" : "true",
